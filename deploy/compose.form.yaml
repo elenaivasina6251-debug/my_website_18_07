@@ -1,0 +1,24 @@
+name: ivashina62-form
+services:
+  form:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.form
+    restart: unless-stopped
+    env_file: /srv/ivashina62/form/.env
+    environment:
+      FORM_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:3102:3102"
+    mem_limit: 128m
+    cpus: 0.5
+    pids_limit: 64
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "2"

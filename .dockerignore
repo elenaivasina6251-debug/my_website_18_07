@@ -1,0 +1,5 @@
+**
+!backend/
+!backend/telegram_form.py
+!deploy/
+!deploy/Dockerfile.form

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 import json
+import smtplib
+import ssl
+from email.message import EmailMessage
 import os
 import re
 import time
@@ -8,7 +11,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 
-HOST = "127.0.0.1"
+HOST = os.environ.get("FORM_HOST", "127.0.0.1")
 PORT = 3102
 MAX_BODY_SIZE = 10_000
 RATE_LIMIT_SECONDS = 30
@@ -118,6 +121,19 @@ class FormHandler(BaseHTTPRequestHandler):
         if not success:
             self.send_json(502, {"ok": False})
             return
+
+        try:
+            mail = EmailMessage()
+            mail["Subject"] = "Заявка с сайта ivashina62.ru"
+            mail["From"] = os.environ["SMTP_USER"]
+            mail["To"] = os.environ["MAIL_TO"]
+            mail.set_content(message)
+            with smtplib.SMTP_SSL("smtp.mail.ru", 465, timeout=5, context=ssl.create_default_context()) as smtp:
+                smtp.login(os.environ["SMTP_USER"], os.environ["SMTP_PASSWORD"])
+                smtp.send_message(mail)
+            self.log_error("MAIL_COPY_SENT")
+        except Exception:
+            self.log_error("MAIL_COPY_FAILED: details suppressed")
 
         last_submissions[client_ip] = now
         self.send_json(200, {"ok": True})
