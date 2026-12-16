@@ -1,0 +1,23 @@
+.accounting-price { margin: 20px 0 6px; font-size: 24px; font-weight: 800; }
+.accounting-price-note { max-width: 720px; margin: 0 0 20px; color: var(--muted); }
+.accounting-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 20px 0; }
+button.button { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.accounting-actions .button { margin: 0; text-align: center; }
+.button-secondary { background: transparent; color: var(--sage); border: 1px solid var(--sage); }
+.contact-dialog { width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 28px; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); background: var(--white); overflow-y: auto; }
+.contact-dialog::backdrop { background: rgb(32 42 37 / 60%); }
+.contact-dialog h2 { margin: 0 32px 12px 0; font-size: 26px; }
+.contact-close { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border: 0; background: transparent; color: var(--muted); font-size: 28px; cursor: pointer; }
+.contact-dialog .field { margin-top: 16px; }
+.contact-dialog .button { width: 100%; }
+.contact-dialog .choice-group { margin: 20px 0; }
+.contact-dialog .choice-options { gap: 8px; }
+.contact-dialog .choice-option span { padding: 9px 12px; }
+.contact-dialog .consent span { min-width: 0; }
+.contact-dialog .button:disabled { opacity: .65; cursor: wait; }
+:is(.button, .contact-close):focus-visible { outline: 3px solid #90ab9e; outline-offset: 3px; }
+@media (max-width: 700px) {
+  .accounting-actions { align-items: stretch; flex-direction: column; }
+  .contact-dialog { padding: 22px 18px; }
+  .contact-dialog h2 { font-size: 23px; }
+}
