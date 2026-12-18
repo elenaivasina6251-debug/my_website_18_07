@@ -5,12 +5,19 @@
   let opener;
   let pending = false;
   let previousOverflow = '';
+  let requestKind = 'accounting';
   const goal = name => {
     try { window.trackMetrikaGoal?.(name); } catch (_) { /* Analytics must not block a request. */ }
   };
   document.querySelectorAll('[data-accounting-contact]').forEach(button => {
     button.addEventListener('click', () => {
       opener = button;
+      requestKind = button.dataset.contactKind === 'consultation' ? 'consultation' : 'accounting';
+      document.getElementById('accounting-contact-title').textContent = requestKind === 'consultation'
+        ? 'Записаться на первичную консультацию' : 'Рассчитать стоимость сопровождения';
+      document.getElementById('accounting-contact-description').textContent = requestKind === 'consultation'
+        ? 'Первичная консультация — бесплатно, до 40 минут. Оставьте контакты и коротко опишите задачу. Подбор режима, расчёты и рекомендации — отдельная платная работа по согласованию.'
+        : 'Оставьте контакты и коротко опишите задачу. Елена уточнит состав работ и стоимость.';
       previousOverflow = document.body.style.overflow;
       status.textContent = '';
       status.className = 'form-status';
@@ -49,7 +56,7 @@
           name: String(fields.get('name')).trim(),
           phone: String(fields.get('phone')).trim(),
           method: fields.get('method'),
-          question: 'Бухгалтерское сопровождение. ' + String(fields.get('question') || '').trim(),
+          question: (requestKind === 'consultation' ? 'Первичная консультация. ' : 'Бухгалтерское сопровождение. ') + String(fields.get('question') || '').trim(),
           privacyConsent: fields.get('privacyConsent') === 'on',
           newsletter: false
         })
